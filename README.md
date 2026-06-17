@@ -11,6 +11,61 @@ npm run dev
 
 Open `http://localhost:3000` or the port shown by Next.js.
 
+## Vercel Deployment
+
+This repository can be deployed to Vercel as a mock public demo without private environment variables.
+
+Primary public demo routes:
+
+- Main public demo route: `/app-demo`
+- Investor / mall partner route: `/demo/mall-partner`
+- Materials route: `/demo/materials`
+- Service model route: `/services`
+- Membership model route: `/membership`
+
+This is a mock public demo, not a production renovation system. It does not include payment, a real AI generation engine, or production customer data handling.
+
+Supabase environment variables are optional for the public demo routes. If `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are not configured, Supabase-backed lead/admin/report flows show setup notices or mock fallback behavior where implemented. Do not add secret keys or `service_role` keys to Vercel.
+
+Recommended Vercel settings:
+
+- Framework preset: `Next.js`
+- Build command: `npm run build`
+- Install command: `npm install`
+- Output directory: leave as Vercel default for Next.js
+- Environment variables: none required for the public mock demo
+
+### Push To GitHub
+
+Run these commands from the project root:
+
+```bash
+git status
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+git push -u origin main
+git push origin mall-owner-demo-v1
+git push origin demo/mall-owner-v1
+```
+
+If `origin` already exists, use:
+
+```bash
+git remote set-url origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+git push -u origin main
+git push origin mall-owner-demo-v1
+git push origin demo/mall-owner-v1
+```
+
+### Import Into Vercel
+
+1. Open `https://vercel.com/new`.
+2. Import the GitHub repository.
+3. Confirm the framework preset is `Next.js`.
+4. Keep the build command as `npm run build`.
+5. Do not add Supabase or secret environment variables for the public mock demo.
+6. Deploy.
+7. After deployment, open `/app-demo` first for the mall-owner app demo.
+
 ## Supabase Setup
 
 1. Create a new Supabase project at `https://supabase.com`.
