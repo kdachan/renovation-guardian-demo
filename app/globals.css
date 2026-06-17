@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 42 33% 96%;
+    --foreground: 165 24% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 165 24% 13%;
+    --primary: 166 39% 17%;
+    --primary-foreground: 44 45% 95%;
+    --secondary: 210 22% 94%;
+    --secondary-foreground: 210 33% 18%;
+    --muted: 42 22% 92%;
+    --muted-foreground: 166 10% 38%;
+    --accent: 38 55% 58%;
+    --accent-foreground: 165 28% 14%;
+    --border: 40 19% 86%;
+    --input: 40 19% 86%;
+    --ring: 38 55% 58%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background:
+      radial-gradient(circle at top left, rgba(196, 151, 82, 0.16), transparent 28rem),
+      linear-gradient(180deg, hsl(var(--background)), #f4f1ea 48%, #f8f7f3 100%);
+  }
+
+  a {
+    @apply underline-offset-4;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  header,
+  .no-print,
+  button {
+    display: none !important;
+  }
+
+  main {
+    background: #ffffff !important;
+  }
+
+  .report-print-page {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .report-print-page section {
+    margin-top: 18mm !important;
+  }
+
+  .report-print-page section:first-child {
+    margin-top: 0 !important;
+  }
+
+  .report-print-page .grid {
+    display: block !important;
+  }
+
+  .report-print-page .grid > * + * {
+    margin-top: 10mm !important;
+  }
+
+  .report-section,
+  .print-card,
+  .report-print-page [class*="rounded"] {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-print-page [class*="bg-primary"],
+  .report-print-page [class*="bg-white"],
+  .report-print-page [class*="bg-muted"],
+  .report-print-page [class*="bg-amber"],
+  .print-card {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .report-print-page [class*="text-primary-foreground"],
+  .report-print-page [class*="text-white"],
+  .report-print-page [class*="text-amber"],
+  .report-print-page [class*="text-muted-foreground"] {
+    color: #374151 !important;
+  }
+
+  .report-print-page h1 {
+    font-size: 28pt !important;
+    line-height: 1.15 !important;
+  }
+
+  .report-print-page h2 {
+    font-size: 16pt !important;
+    line-height: 1.25 !important;
+  }
+
+  .report-print-page p {
+    font-size: 10.5pt !important;
+    line-height: 1.65 !important;
+  }
+
+  .report-print-page a {
+    color: #111827 !important;
+    text-decoration: none !important;
+  }
+
+  .report-print-page [class*="shadow"],
+  .report-print-page [class*="backdrop"] {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .report-print-page [class*="border"] {
+    border-color: #d1d5db !important;
+  }
+
+  .report-print-page .print-card,
+  .report-print-page [data-slot="card"] {
+    border: 1px solid #d1d5db !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+  }
+
+  .report-footer {
+    margin-top: 14mm !important;
+    color: #4b5563 !important;
+  }
+}
